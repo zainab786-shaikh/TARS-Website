@@ -916,11 +916,17 @@ export default function App() {
          ========================================================================== */}
       {systemLoaded && (
         <div style={{ position: 'relative', zIndex: 10 }}>
+          {/* SIDE LOGO (left) */}
+          <div className="side-logo">
+            <a href="#home" className="side-logo-link" onClick={(e) => { e.preventDefault(); handleScrollTo('home'); }} aria-label="TARS home">
+              <img src="/TARS%20LOGO.png" className="side-logo-img" alt="TARS Logo" />
+            </a>
+          </div>
+
           {/* NAVIGATION NAVBAR */}
           <div className="cyber-nav-container visible">
             <nav className="cyber-nav">
               <a href="#home" className="nav-logo-link" onClick={(e) => { e.preventDefault(); handleScrollTo('home'); }}>
-                <img src="/tars_logo.png" className="nav-logo-img" alt="TARS Logo" />
                 <span className="nav-logo-text">TARS</span>
               </a>
 
@@ -1413,97 +1419,123 @@ export default function App() {
             <div className="container">
               <div className="section-header reveal">
                 <span className="section-subtitle">Syndicate Divisions</span>
-                <h2 className="section-title">CORE <span>DEPARTMENTS</span></h2>
+                <h2 className="section-title">DEPARTMENTS</h2>
               </div>
 
               <div className="dept-grid">
-                {/* 1. Mechanical Department Card */}
+                {/* Technical Department */}
                 <div 
                   className="dept-card-wrapper"
                   onMouseMove={(e) => handleCardMouseMove(e, deptRefs.mech)}
                   onMouseLeave={() => handleCardMouseLeave(deptRefs.mech)}
                 >
                   <div className="dept-card dept-mech" ref={deptRefs.mech}>
-                    <div className="dept-icon-box">
-                      <Settings className="dept-icon-svg" />
+                    <div className="dept-card-header">
+                      <div className="dept-icon-box">
+                        <Settings className="dept-icon-svg" />
+                      </div>
+                      <div>
+                        <h3 className="dept-title">TECHNICAL DEPARTMENT</h3>
+                        <p className="dept-desc">
+                          The Technical Department drives innovation, research, and development in AI, robotics, software, and hardware technologies.
+                        </p>
+                      </div>
                     </div>
-                    <h3 className="dept-title">Mechanical</h3>
-                    <p className="dept-desc">
-                      Designs heavy-duty physical rover structures, suspension frameworks, multi-jointed claws, bogie mechanisms, and planetary gearbox assemblies.
-                    </p>
-                    <span className="dept-footer-code">SUITE // MECH_DES_01</span>
+                    <div className="dept-teams-grid">
+                      <div className="dept-team-block">
+                        <h4 className="dept-team-title">💻 Software Team</h4>
+                        <ul className="dept-team-list">
+                          <li>AI &amp; Machine Learning Development</li>
+                          <li>Web &amp; App Development</li>
+                          <li>Data Science Projects</li>
+                          <li>Programming Competitions</li>
+                          <li>Automation Solutions</li>
+                        </ul>
+                      </div>
+                      <div className="dept-team-block">
+                        <h4 className="dept-team-title">⚡ Electronics &amp; Embedded Team</h4>
+                        <ul className="dept-team-list">
+                          <li>Microcontrollers &amp; Embedded Systems</li>
+                          <li>Sensor Integration</li>
+                          <li>PCB Design</li>
+                          <li>IoT Development</li>
+                          <li>Robotics Hardware Programming</li>
+                        </ul>
+                      </div>
+                      <div className="dept-team-block">
+                        <h4 className="dept-team-title">🤖 Product Design &amp; Integration Team</h4>
+                        <ul className="dept-team-list">
+                          <li>Robotics System Design</li>
+                          <li>Prototype Development</li>
+                          <li>Hardware-Software Integration</li>
+                          <li>Product Testing &amp; Optimization</li>
+                          <li>Innovation Projects</li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                 </div>
 
-                {/* 2. Electronics Department Card */}
-                <div 
-                  className="dept-card-wrapper"
-                  onMouseMove={(e) => handleCardMouseMove(e, deptRefs.elec)}
-                  onMouseLeave={() => handleCardMouseLeave(deptRefs.elec)}
-                >
-                  <div className="dept-card dept-elec" ref={deptRefs.elec}>
-                    <div className="dept-icon-box">
-                      <Cpu className="dept-icon-svg" />
-                    </div>
-                    <h3 className="dept-title">Electronics</h3>
-                    <p className="dept-desc">
-                      Engineers multilayer high-impedance custom PCBs, microcontroller circuitry (STM32), active sensor wiring, and low-power power grids.
-                    </p>
-                    <span className="dept-footer-code">SUITE // ELEC_PCB_02</span>
-                  </div>
-                </div>
-
-                {/* 3. Software Department Card */}
-                <div 
-                  className="dept-card-wrapper"
-                  onMouseMove={(e) => handleCardMouseMove(e, deptRefs.soft)}
-                  onMouseLeave={() => handleCardMouseLeave(deptRefs.soft)}
-                >
-                  <div className="dept-card dept-soft" ref={deptRefs.soft}>
-                    <div className="dept-icon-box">
-                      <Terminal className="dept-icon-svg" />
-                    </div>
-                    <h3 className="dept-title">Software</h3>
-                    <p className="dept-desc">
-                      Programs autonomous pathfinding logic (SLAM), CNN vision networks, device driver kernels, and dynamic dashboard communication APIs.
-                    </p>
-                    <span className="dept-footer-code">SUITE // SOFT_NAV_03</span>
-                  </div>
-                </div>
-
-                {/* 4. R&D Department Card */}
-                <div 
-                  className="dept-card-wrapper"
-                  onMouseMove={(e) => handleCardMouseMove(e, deptRefs.randd)}
-                  onMouseLeave={() => handleCardMouseLeave(deptRefs.randd)}
-                >
-                  <div className="dept-card dept-randd" ref={deptRefs.randd}>
-                    <div className="dept-icon-box">
-                      <Activity className="dept-icon-svg" />
-                    </div>
-                    <h3 className="dept-title">Research &amp; Dev</h3>
-                    <p className="dept-desc">
-                      Focuses on modern simulation architectures, advanced algorithm prototyping, kinematics equations, and validation documentation.
-                    </p>
-                    <span className="dept-footer-code">SUITE // RAND_SIM_04</span>
-                  </div>
-                </div>
-
-                {/* 5. Media & Management Card */}
+                {/* Non-Technical Department */}
                 <div 
                   className="dept-card-wrapper"
                   onMouseMove={(e) => handleCardMouseMove(e, deptRefs.media)}
                   onMouseLeave={() => handleCardMouseLeave(deptRefs.media)}
                 >
                   <div className="dept-card dept-media" ref={deptRefs.media}>
-                    <div className="dept-icon-box">
-                      <Globe className="dept-icon-svg" style={{ stroke: '#f59e0b' }} />
+                    <div className="dept-card-header">
+                      <div className="dept-icon-box">
+                        <Globe className="dept-icon-svg" style={{ stroke: '#f59e0b' }} />
+                      </div>
+                      <div>
+                        <h3 className="dept-title">NON-TECHNICAL DEPARTMENT</h3>
+                        <p className="dept-desc">
+                          The Non-Technical Department ensures smooth operations, outreach, branding, and community engagement for all committee activities.
+                        </p>
+                      </div>
                     </div>
-                    <h3 className="dept-title">Media &amp; Mgmt</h3>
-                    <p className="dept-desc">
-                      Coordinates strategic events branding, visual graphic creations, public relations outreach, system logs documentation, and core operations.
-                    </p>
-                    <span className="dept-footer-code">SUITE // OPER_MGMT_05</span>
+                    <div className="dept-teams-grid dept-teams-grid-large">
+                      <div className="dept-team-block">
+                        <h4 className="dept-team-title">📋 Operations Team</h4>
+                        <ul className="dept-team-list">
+                          <li>Event Planning &amp; Management</li>
+                          <li>Internal Coordination</li>
+                          <li>Documentation</li>
+                          <li>Resource Management</li>
+                          <li>Logistics Support</li>
+                        </ul>
+                      </div>
+                      <div className="dept-team-block">
+                        <h4 className="dept-team-title">📢 Marketing &amp; Outreach Team</h4>
+                        <ul className="dept-team-list">
+                          <li>Sponsorship &amp; Partnerships</li>
+                          <li>Industry Collaborations</li>
+                          <li>Campus Outreach</li>
+                          <li>Workshop Promotions</li>
+                          <li>Community Building</li>
+                        </ul>
+                      </div>
+                      <div className="dept-team-block">
+                        <h4 className="dept-team-title">📱 Social Media Team</h4>
+                        <ul className="dept-team-list">
+                          <li>Content Planning</li>
+                          <li>Social Media Management</li>
+                          <li>Engagement Campaigns</li>
+                          <li>Photography &amp; Videography</li>
+                          <li>Digital Presence Growth</li>
+                        </ul>
+                      </div>
+                      <div className="dept-team-block">
+                        <h4 className="dept-team-title">🎨 Design Team</h4>
+                        <ul className="dept-team-list">
+                          <li>Poster &amp; Banner Design</li>
+                          <li>UI/UX Design</li>
+                          <li>Branding Materials</li>
+                          <li>Event Creatives</li>
+                          <li>Visual Content Production</li>
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>
